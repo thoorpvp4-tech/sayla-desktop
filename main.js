@@ -93,14 +93,14 @@ function refreshTray() {
     : !open.length ? 'Sayla · ' + T('done', 'Day done')
     : 'Sayla · ' + open.length + ' ' + T('left', 'to do') + (next ? '\n' + T('next', 'Up next') + ': ' + next.title + (next.time ? ' · ' + next.time : '') : '');
   tray.setToolTip(tip.slice(0, 127)); // Windows cuts tooltips at 127 characters
-  const items = ts.slice(0, 7).map((t) => ({ label: ((t.time ? t.time + '   ' : '') + t.title).replace(/&/g, '&&'), type: 'checkbox', checked: !!t.done, click: () => act('hoje') }));
+  const items = ts.slice(0, 7).map((t) => ({ label: ((t.time ? t.time + '   ' : '') + t.title).replace(/&/g, '&&'), type: 'checkbox', checked: !!t.done, click: () => { act('hoje'); refreshTray(); } })); // o visto só muda na app: carregar abre o Hoje e repõe o visto
   if (ts.length > 7) items.push({ label: '+' + (ts.length - 7), click: () => act('hoje') });
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: T('gTalk', 'Talk to Sayla'), accelerator: TALK_KEY, registerAccelerator: false, click: () => act('falar') },
     { label: T('today', 'Today') + (today && today.dl ? ' · ' + today.dl : ''), click: () => act('hoje') },
     ...(items.length ? [{ type: 'separator' }, ...items] : []),
     { type: 'separator' },
-    { label: T('open', 'Open Sayla'), click: showWin },
+    { label: T('menuOpen', T('open', 'Open Sayla')), click: showWin }, // 1.3: "Abrir a Sayla" (como "Sair da Sayla"); app antiga manda só "open"
     { label: T('quit', 'Quit'), click: () => { quitting = true; app.quit(); } }
   ]));
   if (DEV_URL) console.log('[tray] ' + tip.split('\n').join(' | ') + ' || ' + items.map((i) => (i.checked ? '[x] ' : '[ ] ') + i.label).join(' ; '));
