@@ -1,7 +1,7 @@
 {
   "name": "sayla-desktop",
   "productName": "Sayla",
-  "version": "1.0.3",
+  "version": "1.3.0",
   "description": "Sayla — Say it. It's planned. The voice-first planner for Windows and Mac.",
   "author": "Sayla",
   "homepage": "https://getsayla.com",
@@ -27,6 +27,8 @@
     },
     "files": [
       "main.js",
+      "preload.js",
+      "assets/icon.png",
       "package.json"
     ],
     "publish": [
